@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冰雹形成与降落模拟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌨️ 冰雹形成与降落模拟</h1>
+        
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="simulationCanvas" width="800" height="600"></canvas>
+            </div>
+            
+            <div class="controls-panel">
+                <div class="control-group">
+                    <label>云底温度 (°C): <span id="tempValue">-10</span></label>
+                    <input type="range" id="cloudBaseTemp" min="-20" max="0" value="-10" step="1">
+                </div>
+                
+                <div class="control-group">
+                    <label>上升气流强度 (m/s): <span id="updraftValue">15</span></label>
+                    <input type="range" id="updraftStrength" min="5" max="30" value="15" step="1">
+                </div>
+                
+                <div class="control-group">
+                    <label>过冷却水量 (g/m³): <span id="waterValue">3</span></label>
+                    <input type="range" id="supercooledWater" min="0.5" max="8" value="3" step="0.5">
+                </div>
+                
+                <div class="button-group">
+                    <button id="startBtn" class="btn btn-primary">开始模拟</button>
+                    <button id="resetBtn" class="btn btn-secondary">重置</button>
+                    <button id="saveBtn" class="btn btn-success">保存数据</button>
+                </div>
+                
+                <div class="status-panel">
+                    <h3>实时状态</h3>
+                    <div class="status-item">
+                        <span class="label">冰雹直径:</span>
+                        <span id="diameterDisplay" class="value">0.0 mm</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">当前高度:</span>
+                        <span id="heightDisplay" class="value">0 m</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">下落速度:</span>
+                        <span id="velocityDisplay" class="value">0.0 m/s</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">落地动能:</span>
+                        <span id="energyDisplay" class="value">0.0 J</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">循环次数:</span>
+                        <span id="cyclesDisplay" class="value">0</span>
+                    </div>
+                </div>
+                
+                <div class="history-panel">
+                    <h3>历史记录</h3>
+                    <div id="historyList" class="history-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="simulation.js"></script>
+</body>
+</html>

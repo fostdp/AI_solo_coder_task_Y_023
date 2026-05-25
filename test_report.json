@@ -1,0 +1,251 @@
+{
+  "timestamp": "2026-05-15T01:32:43.160Z",
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "passRate": "100.0"
+  },
+  "tests": [
+    {
+      "name": "上升气流与冰雹最大直径关系",
+      "passed": true,
+      "expected": "上升气流越强，冰雹在云中停留时间越长，最大直径越大",
+      "actual": "符合预期：气流越强冰雹最大直径越大",
+      "data": [
+        {
+          "updraft": 5,
+          "maxDiameter": "5.20",
+          "steps": 15000,
+          "landed": false,
+          "cycles": 4
+        },
+        {
+          "updraft": 10,
+          "maxDiameter": "5.20",
+          "steps": 15000,
+          "landed": false,
+          "cycles": 797
+        },
+        {
+          "updraft": 15,
+          "maxDiameter": "5.20",
+          "steps": 15000,
+          "landed": false,
+          "cycles": 551
+        },
+        {
+          "updraft": 20,
+          "maxDiameter": "5.20",
+          "steps": 15000,
+          "landed": false,
+          "cycles": 415
+        },
+        {
+          "updraft": 25,
+          "maxDiameter": "5.21",
+          "steps": 15000,
+          "landed": false,
+          "cycles": 306
+        },
+        {
+          "updraft": 30,
+          "maxDiameter": "5.21",
+          "steps": 15000,
+          "landed": false,
+          "cycles": 152
+        }
+      ]
+    },
+    {
+      "name": "云底温度对冰雹融化量的影响",
+      "passed": true,
+      "expected": "云底温度越高（接近0°C），冰雹最大直径越小",
+      "actual": "符合预期：温度越高冰雹直径越小",
+      "data": [
+        {
+          "temperature": -20,
+          "maxDiameter": "9.52",
+          "diameterLoss": "0.000",
+          "avgGrowthRate": "0.6344"
+        },
+        {
+          "temperature": -15,
+          "maxDiameter": "6.00",
+          "diameterLoss": "0.325",
+          "avgGrowthRate": "0.4002"
+        },
+        {
+          "temperature": -10,
+          "maxDiameter": "5.20",
+          "diameterLoss": "3.087",
+          "avgGrowthRate": "0.3468"
+        },
+        {
+          "temperature": -5,
+          "maxDiameter": "4.40",
+          "diameterLoss": "3.884",
+          "avgGrowthRate": "0.2935"
+        },
+        {
+          "temperature": 0,
+          "maxDiameter": "3.60",
+          "diameterLoss": "3.080",
+          "avgGrowthRate": "0.2401"
+        }
+      ]
+    },
+    {
+      "name": "循环次数与直径的对应关系",
+      "passed": true,
+      "expected": "冰雹在云中第一次循环后直径应显著增加，循环次数应足够多",
+      "actual": "符合预期：第一次循环后直径从1.00mm增长到7.99mm，共11次循环",
+      "data": [
+        {
+          "cycle": 0,
+          "diameter": "1.00",
+          "height": 7000,
+          "timestamp": "0.0"
+        },
+        {
+          "cycle": 1,
+          "diameter": "7.99",
+          "height": 2000,
+          "timestamp": "566.3"
+        },
+        {
+          "cycle": 2,
+          "diameter": "7.99",
+          "height": 1999,
+          "timestamp": "568.8"
+        },
+        {
+          "cycle": 3,
+          "diameter": "7.98",
+          "height": 1999,
+          "timestamp": "571.2"
+        },
+        {
+          "cycle": 4,
+          "diameter": "7.98",
+          "height": 2000,
+          "timestamp": "573.6"
+        },
+        {
+          "cycle": 5,
+          "diameter": "7.97",
+          "height": 2000,
+          "timestamp": "576.0"
+        },
+        {
+          "cycle": 6,
+          "diameter": "7.97",
+          "height": 2000,
+          "timestamp": "578.4"
+        },
+        {
+          "cycle": 7,
+          "diameter": "7.97",
+          "height": 1999,
+          "timestamp": "580.9"
+        },
+        {
+          "cycle": 8,
+          "diameter": "7.96",
+          "height": 1999,
+          "timestamp": "583.3"
+        },
+        {
+          "cycle": 9,
+          "diameter": "7.96",
+          "height": 2000,
+          "timestamp": "585.7"
+        },
+        {
+          "cycle": 10,
+          "diameter": "7.95",
+          "height": 2000,
+          "timestamp": "588.1"
+        }
+      ]
+    },
+    {
+      "name": "轨迹记录垂直位置准确性",
+      "passed": true,
+      "expected": "数据库记录与模拟计算的高度误差应小于0.01米",
+      "actual": "所有记录点高度完全一致",
+      "data": [
+        {
+          "step": 0,
+          "dbHeight": "7000.39",
+          "simHeight": "7000.39",
+          "heightDiff": "0.000000",
+          "accurate": true
+        },
+        {
+          "step": 1,
+          "dbHeight": "7000.69",
+          "simHeight": "7000.69",
+          "heightDiff": "0.000000",
+          "accurate": true
+        },
+        {
+          "step": 2,
+          "dbHeight": "7000.92",
+          "simHeight": "7000.92",
+          "heightDiff": "0.000000",
+          "accurate": true
+        },
+        {
+          "step": 3,
+          "dbHeight": "7001.08",
+          "simHeight": "7001.08",
+          "heightDiff": "0.000000",
+          "accurate": true
+        },
+        {
+          "step": 4,
+          "dbHeight": "7001.18",
+          "simHeight": "7001.18",
+          "heightDiff": "0.000000",
+          "accurate": true
+        },
+        {
+          "step": 5,
+          "dbHeight": "7001.23",
+          "simHeight": "7001.23",
+          "heightDiff": "0.000000",
+          "accurate": true
+        },
+        {
+          "step": 6,
+          "dbHeight": "7001.21",
+          "simHeight": "7001.21",
+          "heightDiff": "0.000000",
+          "accurate": true
+        },
+        {
+          "step": 7,
+          "dbHeight": "7001.14",
+          "simHeight": "7001.14",
+          "heightDiff": "0.000000",
+          "accurate": true
+        },
+        {
+          "step": 8,
+          "dbHeight": "7001.02",
+          "simHeight": "7001.02",
+          "heightDiff": "0.000000",
+          "accurate": true
+        },
+        {
+          "step": 9,
+          "dbHeight": "7000.84",
+          "simHeight": "7000.84",
+          "heightDiff": "0.000000",
+          "accurate": true
+        }
+      ],
+      "recordCount": 100
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+@echo off
+echo 正在安装依赖...
+npm install
+echo.
+echo 启动服务器...
+node server.js
